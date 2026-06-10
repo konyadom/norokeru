@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>ノロケル | 出会いは、ありません。</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --coral:#FF5577;
+    --coral-deep:#E63A60;
+    --plum:#3A2230;
+    --plum-soft:#7A5A68;
+    --cream:#FFF6F4;
+    --card:#FFFFFF;
+    --gold:#D9A441;
+    --stamp-red:#D7263D;
+    --ok-green:#3BA776;
+    --line:#F4DCDF;
+    --radius:22px;
+    --display:'M PLUS Rounded 1c','Hiragino Maru Gothic ProN','BIZ UDGothic',sans-serif;
+    --body:'Zen Kaku Gothic New','Hiragino Kaku Gothic ProN',sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--body);
+    background:#F7E6E6;
+    color:var(--plum);
+    line-height:1.7;
+  }
+  .phone{
+    max-width:480px;
+    margin:0 auto;
+    background:var(--cream);
+    min-height:100dvh;
+    box-shadow:0 0 60px rgba(58,34,48,.12);
+    padding-bottom:96px; /* sticky bar space */
+    overflow-x:hidden;
+  }
+  section{padding:40px 22px}
+
+  /* ---------- hero ---------- */
+  .hero{
+    background:linear-gradient(160deg,#FF7795 0%,var(--coral) 45%,var(--coral-deep) 100%);
+    color:#fff;
+    padding:34px 22px 46px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero::after{
+    content:"";
+    position:absolute;inset:auto -40px -90px -40px;height:140px;
+    background:var(--cream);
+    border-radius:50% 50% 0 0;
+  }
+  .app-row{display:flex;align-items:center;gap:14px;margin-bottom:22px;position:relative;z-index:1}
+  .app-icon{
+    width:64px;height:64px;border-radius:16px;
+    background:#fff;
+    display:grid;place-items:center;
+    font-size:34px;
+    box-shadow:0 8px 20px rgba(120,10,40,.35);
+    position:relative;
+  }
+  .app-icon .ban{
+    position:absolute;inset:0;
+    display:grid;place-items:center;
+    font-size:56px;color:var(--stamp-red);
+    opacity:.85;font-family:var(--display);font-weight:900;
+    transform:rotate(0deg);
+  }
+  .app-name{font-family:var(--display);font-weight:900;font-size:28px;letter-spacing:.06em;line-height:1.2}
+  .app-sub{font-size:12px;opacity:.9;letter-spacing:.12em}
+  .hero h1{
+    font-family:var(--display);font-weight:900;
+    font-size:30px;line-height:1.45;letter-spacing:.02em;
+    position:relative;z-index:1;
+    margin-bottom:14px;
+  }
+  .hero h1 .marker{
+    background:rgba(255,255,255,.22);
+    border-radius:6px;padding:0 6px;
+  }
+  .hero p.lead{font-size:14px;opacity:.95;position:relative;z-index:1;margin-bottom:22px}
+  .hero-badges{display:flex;gap:8px;flex-wrap:wrap;position:relative;z-index:1;margin-bottom:8px}
+  .hero-badge{
+    background:rgba(255,255,255,.92);color:var(--coral-deep);
+    font-family:var(--display);font-weight:700;font-size:11.5px;
+    padding:6px 12px;border-radius:999px;
+    box-shadow:0 4px 10px rgba(120,10,40,.18);
+  }
+  .stats{
+    display:flex;justify-content:space-between;
+    background:#fff;border-radius:var(--radius);
+    padding:18px 16px;margin:-18px 22px 0;
+    position:relative;z-index:2;
+    box-shadow:0 12px 30px rgba(58,34,48,.10);
+  }
+  .stat{text-align:center;flex:1}
+  .stat b{display:block;font-family:var(--display);font-weight:900;font-size:22px;color:var(--coral-deep);line-height:1.2}
+  .stat span{font-size:10.5px;color:var(--plum-soft);letter-spacing:.04em}
+  .stat .zero{font-size:30px}
+
+  /* ---------- section headers ---------- */
+  .eyebrow{
+    display:inline-block;font-family:var(--display);font-weight:700;
+    font-size:11px;letter-spacing:.22em;color:var(--coral-deep);
+    border:1.5px solid var(--coral);border-radius:999px;
+    padding:3px 14px;margin-bottom:12px;
+  }
+  h2{
+    font-family:var(--display);font-weight:900;
+    font-size:23px;line-height:1.5;margin-bottom:8px;letter-spacing:.02em;
+  }
+  .section-lead{font-size:13.5px;color:var(--plum-soft);margin-bottom:24px}
+
+  /* ---------- swipe demo ---------- */
+  .deck-wrap{position:relative}
+  .deck{
+    position:relative;height:440px;
+    touch-action:pan-y;
+  }
+  .pcard{
+    position:absolute;inset:0;
+    background:var(--card);
+    border-radius:26px;
+    box-shadow:0 14px 34px rgba(58,34,48,.14);
+    overflow:hidden;
+    user-select:none;
+    -webkit-user-select:none;
+    will-change:transform;
+    display:flex;flex-direction:column;
+  }
+  .pcard .photo{
+    flex:1;
+    display:grid;place-items:center;
+    font-size:110px;
+    position:relative;
+  }
+  .pcard .shot-by{
+    position:absolute;top:14px;left:14px;
+    background:rgba(58,34,48,.78);color:#fff;
+    font-size:11px;font-weight:700;
+    padding:5px 12px;border-radius:999px;
+    letter-spacing:.04em;
+  }
+  .pcard .info{padding:16px 18px 18px;background:#fff}
+  .pcard .name{font-family:var(--display);font-weight:900;font-size:20px}
+  .pcard .name small{font-weight:700;font-size:12px;color:var(--plum-soft);margin-left:8px}
+  .pcard .bio{font-size:13px;color:var(--plum-soft);margin-top:4px}
+  .pcard .dist{
+    margin-top:8px;font-size:11px;color:var(--coral-deep);font-weight:700;
+    display:flex;align-items:center;gap:5px;
+  }
+  .stamp{
+    position:absolute;top:26px;
+    font-family:var(--display);font-weight:900;
+    font-size:30px;letter-spacing:.1em;
+    padding:6px 16px;border-radius:10px;
+    border:4px solid currentColor;
+    opacity:0;transform:rotate(-14deg);
+    pointer-events:none;
+  }
+  .stamp.no{right:18px;color:var(--stamp-red)}
+  .stamp.wise{left:18px;color:var(--ok-green);transform:rotate(12deg)}
+  .deck-empty{
+    position:absolute;inset:0;
+    display:none;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;gap:14px;padding:0 30px;
+  }
+  .deck-empty .big{font-size:54px}
+  .deck-empty p{font-family:var(--display);font-weight:700;font-size:15px}
+  .deck-empty small{color:var(--plum-soft);font-size:12px}
+  .swipe-actions{
+    display:flex;justify-content:center;align-items:center;gap:26px;
+    margin-top:22px;
+  }
+  .act-btn{
+    width:64px;height:64px;border-radius:50%;border:none;
+    background:#fff;font-size:26px;cursor:pointer;
+    box-shadow:0 8px 20px rgba(58,34,48,.14);
+    display:grid;place-items:center;
+    transition:transform .12s ease;
+    font-family:var(--display);
+  }
+  .act-btn:active{transform:scale(.9)}
+  .act-btn:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+  .act-btn.like{color:var(--coral-deep)}
+  .act-btn.nope{color:var(--plum-soft);font-weight:900}
+  .match-counter{
+    margin-top:18px;text-align:center;
+    background:#fff;border-radius:14px;padding:12px;
+    border:1.5px dashed var(--line);
+    font-family:var(--display);font-weight:700;font-size:13px;
+  }
+  .match-counter b{color:var(--coral-deep);font-size:20px;font-weight:900;display:inline-block}
+  .match-counter b.shake{animation:shake .4s}
+  @keyframes shake{
+    0%,100%{transform:translateX(0)}
+    25%{transform:translateX(-5px)}
+    50%{transform:translateX(5px)}
+    75%{transform:translateX(-3px)}
+  }
+
+  /* ---------- steps ---------- */
+  .steps{display:flex;flex-direction:column;gap:14px}
+  .step{
+    background:#fff;border-radius:var(--radius);
+    padding:18px;display:flex;gap:14px;align-items:flex-start;
+    box-shadow:0 6px 16px rgba(58,34,48,.06);
+  }
+  .step .num{
+    flex:0 0 40px;height:40px;border-radius:50%;
+    background:var(--coral);color:#fff;
+    display:grid;place-items:center;
+    font-family:var(--display);font-weight:900;font-size:18px;
+  }
+  .step h3{font-family:var(--display);font-weight:900;font-size:15.5px;margin-bottom:3px}
+  .step p{font-size:12.5px;color:var(--plum-soft)}
+
+  /* ---------- AI checker ---------- */
+  .checker{
+    background:#fff;border-radius:var(--radius);
+    padding:22px 18px;
+    box-shadow:0 6px 16px rgba(58,34,48,.06);
+    text-align:center;
+  }
+  .drop{
+    border:2px dashed var(--coral);
+    border-radius:18px;
+    padding:26px 14px;
+    cursor:pointer;
+    transition:background .15s;
+  }
+  .drop:active{background:#FFF0F0}
+  .drop .ico{font-size:38px}
+  .drop p{font-family:var(--display);font-weight:700;font-size:14px;margin-top:6px}
+  .drop small{color:var(--plum-soft);font-size:11.5px}
+  .preview{
+    width:120px;height:120px;border-radius:18px;object-fit:cover;
+    margin:0 auto 12px;display:none;
+    box-shadow:0 8px 18px rgba(58,34,48,.18);
+  }
+  .verdict{
+    display:none;margin-top:16px;
+    border-radius:16px;padding:16px;
+    font-size:13px;text-align:left;
+  }
+  .verdict.ok{background:#EAF7F0;border:1.5px solid var(--ok-green)}
+  .verdict.ng{background:#FDECEE;border:1.5px solid var(--stamp-red)}
+  .verdict b{font-family:var(--display);font-weight:900;font-size:15px;display:block;margin-bottom:4px}
+  .scanning{display:none;margin-top:16px;font-family:var(--display);font-weight:700;font-size:13px;color:var(--coral-deep)}
+  .bar{
+    height:8px;background:var(--line);border-radius:99px;margin-top:8px;overflow:hidden;
+  }
+  .bar i{display:block;height:100%;width:0;background:var(--coral);border-radius:99px;transition:width .4s}
+  .warn-note{
+    margin-top:14px;font-size:11px;color:var(--plum-soft);
+    background:#FFF3E8;border-radius:12px;padding:10px 12px;text-align:left;
+  }
+
+  /* ---------- features ---------- */
+  .feats{display:flex;flex-direction:column;gap:14px}
+  .feat{
+    background:#fff;border-radius:var(--radius);padding:18px;
+    box-shadow:0 6px 16px rgba(58,34,48,.06);
+  }
+  .feat .ico{font-size:28px}
+  .feat h3{font-family:var(--display);font-weight:900;font-size:15.5px;margin:6px 0 3px}
+  .feat p{font-size:12.5px;color:var(--plum-soft)}
+
+  /* ---------- pricing ---------- */
+  .plans{display:flex;flex-direction:column;gap:16px}
+  .plan{
+    background:#fff;border-radius:var(--radius);padding:22px 18px;
+    box-shadow:0 6px 16px rgba(58,34,48,.06);
+    position:relative;
+  }
+  .plan.premium{border:2px solid var(--gold)}
+  .plan .tag{
+    position:absolute;top:-12px;left:18px;
+    background:var(--gold);color:#fff;
+    font-family:var(--display);font-weight:900;font-size:11px;
+    padding:4px 12px;border-radius:999px;letter-spacing:.1em;
+  }
+  .plan h3{font-family:var(--display);font-weight:900;font-size:17px}
+  .plan .price{font-family:var(--display);font-weight:900;font-size:30px;color:var(--coral-deep);margin:4px 0 10px}
+  .plan .price small{font-size:13px;color:var(--plum-soft);font-weight:700}
+  .plan ul{list-style:none;display:flex;flex-direction:column;gap:7px}
+  .plan li{font-size:12.5px;padding-left:24px;position:relative}
+  .plan li::before{content:"♥";position:absolute;left:2px;color:var(--coral);font-size:12px}
+  .plan li.muted{color:var(--plum-soft)}
+  .plan li.muted::before{content:"♡";color:var(--plum-soft)}
+
+  /* ---------- reviews ---------- */
+  .reviews{display:flex;flex-direction:column;gap:14px}
+  .review{
+    background:#fff;border-radius:var(--radius);padding:18px;
+    box-shadow:0 6px 16px rgba(58,34,48,.06);
+  }
+  .review .stars{color:var(--gold);font-size:14px;letter-spacing:2px}
+  .review .who{font-size:11px;color:var(--plum-soft);margin-top:2px}
+  .review p{font-size:13px;margin-top:8px}
+  .review .reply{
+    margin-top:10px;background:var(--cream);border-radius:12px;
+    padding:10px 12px;font-size:12px;color:var(--plum-soft);
+  }
+  .review .reply b{color:var(--coral-deep);font-size:11px;display:block;margin-bottom:2px;font-family:var(--display)}
+
+  /* ---------- FAQ ---------- */
+  .faq details{
+    background:#fff;border-radius:16px;margin-bottom:10px;
+    box-shadow:0 4px 12px rgba(58,34,48,.05);
+    overflow:hidden;
+  }
+  .faq summary{
+    list-style:none;cursor:pointer;
+    padding:15px 16px;
+    font-family:var(--display);font-weight:700;font-size:13.5px;
+    display:flex;gap:10px;align-items:flex-start;
+  }
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::before{content:"Q";color:var(--coral-deep);font-weight:900;flex:0 0 auto}
+  .faq .a{
+    padding:0 16px 15px 38px;font-size:13px;color:var(--plum-soft);
+    position:relative;
+  }
+  .faq .a::before{content:"A";position:absolute;left:16px;color:var(--ok-green);font-family:var(--display);font-weight:900}
+
+  /* ---------- footer ---------- */
+  footer{
+    padding:34px 22px 30px;text-align:center;
+    color:var(--plum-soft);font-size:11px;
+  }
+  footer .logo{font-family:var(--display);font-weight:900;font-size:18px;color:var(--plum);margin-bottom:8px}
+  footer .links{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin:10px 0}
+  footer .links span{text-decoration:underline;cursor:pointer}
+  footer .joke-note{
+    margin-top:14px;background:#fff;border-radius:12px;padding:12px;
+    line-height:1.8;
+  }
+
+  /* ---------- sticky CTA ---------- */
+  .cta-bar{
+    position:fixed;bottom:0;left:50%;transform:translateX(-50%);
+    width:100%;max-width:480px;
+    background:rgba(255,255,255,.94);
+    backdrop-filter:blur(10px);
+    border-top:1px solid var(--line);
+    padding:12px 18px calc(12px + env(safe-area-inset-bottom));
+    display:flex;align-items:center;gap:12px;
+    z-index:50;
+  }
+  .cta-bar .note{font-size:10.5px;color:var(--plum-soft);line-height:1.5;flex:1}
+  .cta-bar .note b{color:var(--coral-deep);font-family:var(--display)}
+  .dl-btn{
+    flex:0 0 auto;border:none;cursor:pointer;
+    background:linear-gradient(135deg,var(--coral),var(--coral-deep));
+    color:#fff;font-family:var(--display);font-weight:900;font-size:14px;
+    padding:13px 22px;border-radius:999px;
+    box-shadow:0 8px 18px rgba(230,58,96,.4);
+    transition:transform .12s;
+  }
+  .dl-btn:active{transform:scale(.95)}
+  .dl-btn:focus-visible,.drop:focus-visible{outline:3px solid var(--coral-deep);outline-offset:3px}
+
+  /* ---------- toast ---------- */
+  .toast{
+    position:fixed;bottom:96px;left:50%;
+    transform:translate(-50%,20px);
+    width:calc(100% - 48px);max-width:420px;
+    background:var(--plum);color:#fff;
+    border-radius:16px;padding:14px 16px;
+    font-size:12.5px;line-height:1.6;
+    box-shadow:0 12px 30px rgba(58,34,48,.35);
+    opacity:0;pointer-events:none;
+    transition:opacity .25s,transform .25s;
+    z-index:60;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .toast b{font-family:var(--display);color:#FFB3C2;display:block;margin-bottom:2px}
+
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important;animation:none !important}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+<div class="phone">
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="app-row">
+      <div class="app-icon">💑<span class="ban">〆</span></div>
+      <div>
+        <div class="app-name">ノロケル</div>
+        <div class="app-sub">NOROKERU — since 恋人ができてから</div>
+      </div>
+    </div>
+    <h1>恋人の写真<span class="marker">"しか"</span><br>登録できない<br>マッチングアプリ。</h1>
+    <p class="lead">あなたの写真は、登録できません。スワイプしても、全員に恋人がいます。だって、その写真を上げたのが恋人だから。</p>
+    <div class="hero-badges">
+      <span class="hero-badge">🏆 出会えなさ No.1</span>
+      <span class="hero-badge">🔒 全会員 交際中</span>
+      <span class="hero-badge">📈 マッチ率 0%継続中</span>
+    </div>
+  </header>
+
+  <div class="stats" aria-label="サービス実績">
+    <div class="stat"><b class="zero">0</b><span>累計マッチ数</span></div>
+    <div class="stat"><b>128万</b><span>のろけ投稿数</span></div>
+    <div class="stat"><b>多数</b><span>破局による退会</span></div>
+  </div>
+
+  <!-- SWIPE DEMO -->
+  <section>
+    <span class="eyebrow">DEMO</span>
+    <h2>スワイプ体験</h2>
+    <p class="section-lead">気になる人を右にスワイプ……しても、どうにもなりません。試してみてください。</p>
+
+    <div class="deck-wrap">
+      <div class="deck" id="deck" aria-label="プロフィールカード">
+        <div class="deck-empty" id="deckEmpty">
+          <div class="big">🍵</div>
+          <p>本日ののろけは以上です。</p>
+          <small>全員、恋人がいました。当然です。<br>そういうアプリなので。</small>
+          <button class="dl-btn" id="resetDeck" type="button">もう一度 眺める</button>
+        </div>
+      </div>
+      <div class="swipe-actions">
+        <button class="act-btn nope" id="btnNope" type="button" aria-label="スルーする">✕</button>
+        <button class="act-btn like" id="btnLike" type="button" aria-label="いいねする(無駄)">♥</button>
+      </div>
+      <div class="match-counter">あなたのマッチ数:<b id="matchCount">0</b> <span style="color:var(--plum-soft)">(生涯)</span></div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section style="padding-top:8px">
+    <span class="eyebrow">HOW IT WORKS</span>
+    <h2>つかいかた</h2>
+    <p class="section-lead">かんたん3ステップ。どこにもたどり着きません。</p>
+    <div class="steps">
+      <div class="step">
+        <div class="num">1</div>
+        <div>
+          <h3>恋人の写真を登録する</h3>
+          <p>あなた自身の写真はAIが自動で弾きます。誰もあなたを求めていないからです。</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <div>
+          <h3>世界中ののろけを眺める</h3>
+          <p>表示されるのは、すべて「誰かの大切な人」。撮影者のコメント付きで、勝手にごちそうさまできます。</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <div>
+          <h3>誰ともマッチしない</h3>
+          <p>全会員に恋人がいるため、マッチは原理的に発生しません。安心・安全の設計です。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI CHECKER -->
+  <section style="padding-top:8px">
+    <span class="eyebrow">AI審査</span>
+    <h2>「ジブンジャナイ」判定AI</h2>
+    <p class="section-lead">写真を選ぶと、当社AIが「のろけ度」を厳正に審査します。</p>
+    <div class="checker">
+      <img class="preview" id="preview" alt="選択した写真のプレビュー">
+      <div class="drop" id="drop" role="button" tabindex="0" aria-label="写真を選んで審査する">
+        <div class="ico">📸</div>
+        <p>恋人の写真を選ぶ</p>
+        <small>タップして審査をはじめる(どこにも送信されません)</small>
+      </div>
+      <input type="file" id="fileInput" accept="image/*" hidden>
+      <div class="scanning" id="scanning">
+        <span id="scanText">解析中…</span>
+        <div class="bar"><i id="scanBar"></i></div>
+      </div>
+      <div class="verdict" id="verdict"></div>
+      <div class="warn-note">⚠️ ご自身の写真を登録しようとした場合、アカウントは凍結され、その旨が恋人に通知されます。恋人がいない場合、通知先がないため、より深い悲しみが通知されます。</div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section style="padding-top:8px">
+    <span class="eyebrow">FEATURES</span>
+    <h2>誰も求めていない機能たち</h2>
+    <div class="feats">
+      <div class="feat">
+        <div class="ico">🕵️</div>
+        <h3>自撮り検知AI</h3>
+        <p>腕の角度・盛れ・「自分を良く見せたい」という気配を総合判定。自撮りは0.2秒で却下します。</p>
+      </div>
+      <div class="feat">
+        <div class="ico">😤</div>
+        <h3>嫉妬フィルター</h3>
+        <p>恋人の写真に「いいね」が付きすぎると、登録者(=恋人本人の恋人)に警告。写真は自動でモザイク化されます。</p>
+      </div>
+      <div class="feat">
+        <div class="ico">🥂</div>
+        <h3>記念日ブースト</h3>
+        <p>交際記念日には、のろけが画面いっぱいに表示されます。独身ユーザーの画面にも、容赦なく。</p>
+      </div>
+      <div class="feat">
+        <div class="ico">🍂</div>
+        <h3>破局オートセピア</h3>
+        <p>お別れを検知すると、写真は自動でセピア色になり、24時間後に静かに消えます。思い出と一緒に。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section style="padding-top:8px">
+    <span class="eyebrow">PRICING</span>
+    <h2>料金プラン</h2>
+    <p class="section-lead">どちらのプランでも、出会えないことに変わりはありません。</p>
+    <div class="plans">
+      <div class="plan">
+        <h3>無料プラン</h3>
+        <div class="price">¥0<small>/月</small></div>
+        <ul>
+          <li>のろけ閲覧(1日50件まで)</li>
+          <li>恋人の写真登録(1名様分)</li>
+          <li class="muted">マッチ機能(発生率0%)</li>
+        </ul>
+      </div>
+      <div class="plan premium">
+        <span class="tag">人気No.1(当社調べ・対象1名)</span>
+        <h3>のろけ放題プレミアム</h3>
+        <div class="price">¥980<small>/月</small></div>
+        <ul>
+          <li>のろけ閲覧 無制限</li>
+          <li>「交際中」バッジが金色に輝く</li>
+          <li>恋人の写真を3割増しで大きく表示</li>
+          <li class="muted">マッチ率は変わらず0%</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section style="padding-top:8px">
+    <span class="eyebrow">REVIEWS</span>
+    <h2>ユーザーの声</h2>
+    <div class="reviews">
+      <div class="review">
+        <div class="stars">★☆☆☆☆</div>
+        <div class="who">タカシさん(34)・利用歴3ヶ月</div>
+        <p>3ヶ月使っていますが、誰ともマッチしません。どうなっているんですか。</p>
+        <div class="reply"><b>運営からの返信</b>仕様です。</div>
+      </div>
+      <div class="review">
+        <div class="stars">★★★★★</div>
+        <div class="who">ユウキさん(27)・交際2年</div>
+        <p>彼女の写真を勝手に登録したのがバレて怒られました。でも「……可愛く撮れてるじゃん」とまんざらでもなさそうでした。神アプリです。</p>
+      </div>
+      <div class="review">
+        <div class="stars">★☆☆☆☆</div>
+        <div class="who">匿名さん・独身</div>
+        <p>地獄のようなアプリでした。幸せそうな他人の恋人が無限に流れてきます。</p>
+        <div class="reply"><b>運営からの返信</b>恋人ができたら、また来てください。お待ちしております。</div>
+      </div>
+      <div class="review">
+        <div class="stars">★★★★☆</div>
+        <div class="who">ミサキさん(31)・結婚10年</div>
+        <p>夫の寝顔を登録しました。いいねが12件付いて、なぜか私が誇らしいです。星1つ減らしたのは、12人に嫉妬したからです。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section style="padding-top:8px" class="faq">
+    <span class="eyebrow">FAQ</span>
+    <h2>よくある質問</h2>
+    <details>
+      <summary>このアプリで出会えますか?</summary>
+      <div class="a">出会えません。利用規約 第1条です。</div>
+    </details>
+    <details>
+      <summary>独身ですが使えますか?</summary>
+      <div class="a">閲覧専用モード「指をくわえるプラン」(無料)をご利用いただけます。投稿には恋人が必要です。恋人を作ってから出直してください。</div>
+    </details>
+    <details>
+      <summary>元恋人の写真は登録できますか?</summary>
+      <div class="a">それはもう「恋人の写真」ではありません。規約違反であると同時に、いろいろと心配です。前を向いてください。</div>
+    </details>
+    <details>
+      <summary>恋人に登録がバレたらどうすれば?</summary>
+      <div class="a">「可愛かったから/かっこよかったから、つい」とお伝えください。当社調べでは、87%のケースで照れながら許してもらえています。残り13%については、破局オートセピア機能をご利用ください。</div>
+    </details>
+    <details>
+      <summary>このアプリの存在意義は何ですか?</summary>
+      <div class="a">現在、社内で調査中です。</div>
+    </details>
+  </section>
+
+  <footer>
+    <div class="logo">ノロケル</div>
+    <div>運営:株式会社リア充ホールディングス(本社:幸せの絶頂)</div>
+    <div class="links">
+      <span data-joke="terms">利用規約(第1条のみ)</span>
+      <span data-joke="privacy">プライバシー(恋人には筒抜け)</span>
+      <span data-joke="company">採用情報(恋人がいる方のみ)</span>
+    </div>
+    <div class="joke-note">※このページはジョークサイトです。実在のアプリ・会社・サービスとは関係ありません。写真はどこにもアップロードされません。のろけは用法・用量を守ってお使いください。</div>
+  </footer>
+</div>
+
+<!-- sticky CTA -->
+<div class="cta-bar">
+  <div class="note">マッチ保証:<b>0%</b><br>App Store / Google Play 審査落選中</div>
+  <button class="dl-btn" id="dlBtn" type="button">無料でダウンロード</button>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- toast ---------- */
+  var toastEl = document.getElementById("toast");
+  var toastTimer = null;
+  function toast(title, body, ms){
+    toastEl.innerHTML = "<b>" + title + "</b>" + body;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove("show"); }, ms || 3200);
+  }
+
+  /* ---------- profiles ---------- */
+  var profiles = [
+    {emoji:"👩", bg:"linear-gradient(135deg,#FFD3E0,#FFB3C8)", name:"ユイ", age:"24", by:"📷 撮影:彼氏", bio:"「世界一かわいい俺の彼女です。見るだけにしてください。連絡手段はありません。」", dist:"あなたとの距離:関係ありません"},
+    {emoji:"👨", bg:"linear-gradient(135deg,#CDE7FF,#A8D4FF)", name:"タクヤ", age:"29", by:"📷 撮影:彼女", bio:"「寝顔を勝手に登録しました。かっこいいので世界に自慢したくなりました。本人は知りません。」", dist:"マッチ可能性:0%"},
+    {emoji:"👩‍🦰", bg:"linear-gradient(135deg,#FFE9C7,#FFD394)", name:"アヤカ", age:"26", by:"📷 撮影:彼氏", bio:"「怒ってる顔もかわいいです。ちなみに今、この写真のことで怒られています。」", dist:"現在、正座で謝罪中"},
+    {emoji:"🧔", bg:"linear-gradient(135deg,#D8F3DC,#B7E4C7)", name:"ケンタ", age:"31", by:"📷 撮影:彼女", bio:"「焼肉を全部いい感じに焼いて取り分けてくれる彼です。一生ついていきます。」", dist:"網からの距離:常に最適"},
+    {emoji:"👵", bg:"linear-gradient(135deg,#E8DFF5,#D5C6F0)", name:"トキコ", age:"78", by:"📷 撮影:夫(80)", bio:"「結婚52年目。今でも日本一の別嬪さんです。スマホの使い方は孫に習いました。」", dist:"連れ添った距離:52年分"},
+    {emoji:"👩‍🎤", bg:"linear-gradient(135deg,#FFD6F5,#FFB8EC)", name:"ミホ", age:"33", by:"📷 撮影:夫", bio:"「結婚10年目、まだ好きです。本人に言うと照れるので、ここに書きます。」", dist:"本人には内緒の距離"}
+  ];
+
+  var deck = document.getElementById("deck");
+  var deckEmpty = document.getElementById("deckEmpty");
+  var matchCountEl = document.getElementById("matchCount");
+
+  var likeMsgs = [
+    ["マッチしません", "この方には恋人がいます。あなたが今見たその写真、撮ったのが恋人です。"],
+    ["残念ながら", "全会員、交際中です。何度でも言います。そういうアプリです。"],
+    ["通報されました", "撮影者(恋人)に「いいね」が通知されました。にらまれています。"],
+    ["いいねは届きません", "代わりに、お二人の幸せが少しだけ長持ちしました。徳を積みましたね。"]
+  ];
+  var nopeMsgs = [
+    ["賢明です", "そもそも何も始まらないので、何も終わりません。"],
+    ["スルーしました", "向こうも特に何とも思っていません。お互い様です。"]
+  ];
+
+  function buildCard(p, idx, total){
+    var card = document.createElement("div");
+    card.className = "pcard";
+    card.style.zIndex = total - idx;
+    var offset = Math.min(idx, 2);
+    card.style.transform = "translateY(" + (offset * 10) + "px) scale(" + (1 - offset * 0.03) + ")";
+    card.innerHTML =
+      '<div class="photo" style="background:' + p.bg + '">' +
+        '<span class="shot-by">' + p.by + '</span>' + p.emoji +
+        '<span class="stamp no">交際中</span>' +
+        '<span class="stamp wise">賢明</span>' +
+      '</div>' +
+      '<div class="info">' +
+        '<div class="name">' + p.name + ' <small>' + p.age + '歳・恋人アリ(確定)</small></div>' +
+        '<div class="bio">' + p.bio + '</div>' +
+        '<div class="dist">📍 ' + p.dist + '</div>' +
+      '</div>';
+    return card;
+  }
+
+  var cards = [];
+  function renderDeck(){
+    cards.forEach(function(c){ c.remove(); });
+    cards = [];
+    deckEmpty.style.display = "none";
+    profiles.forEach(function(p, i){
+      var c = buildCard(p, i, profiles.length);
+      deck.appendChild(c);
+      cards.push(c);
+    });
+    attachDrag();
+  }
+
+  function topCard(){ return cards.length ? cards[0] : null; }
+
+  function restack(){
+    cards.forEach(function(c, i){
+      var offset = Math.min(i, 2);
+      c.style.transition = reduceMotion ? "none" : "transform .25s ease";
+      c.style.transform = "translateY(" + (offset * 10) + "px) scale(" + (1 - offset * 0.03) + ")";
+      c.style.zIndex = cards.length - i;
+    });
+  }
+
+  function flyOut(card, dir){
+    var x = dir > 0 ? window.innerWidth + 120 : -window.innerWidth - 120;
+    card.style.transition = reduceMotion ? "none" : "transform .35s ease, opacity .35s ease";
+    card.style.transform = "translate(" + x + "px, -40px) rotate(" + (dir * 24) + "deg)";
+    card.style.opacity = "0";
+    setTimeout(function(){ card.remove(); }, reduceMotion ? 0 : 360);
+    cards.shift();
+    if(cards.length){
+      restack();
+      attachDrag();
+    }else{
+      deckEmpty.style.display = "flex";
+    }
+    var pool = dir > 0 ? likeMsgs : nopeMsgs;
+    var m = pool[Math.floor(Math.random() * pool.length)];
+    toast(m[0], m[1]);
+    if(dir > 0){
+      matchCountEl.classList.remove("shake");
+      void matchCountEl.offsetWidth;
+      matchCountEl.classList.add("shake");
+    }
+  }
+
+  /* drag handling for top card */
+  var drag = {active:false, startX:0, startY:0, dx:0, dy:0, card:null};
+
+  function attachDrag(){
+    var card = topCard();
+    if(!card || card.dataset.bound) return;
+    card.dataset.bound = "1";
+    card.addEventListener("pointerdown", onDown);
+  }
+
+  function onDown(e){
+    var card = topCard();
+    if(!card || e.currentTarget !== card) return;
+    drag.active = true;
+    drag.card = card;
+    drag.startX = e.clientX;
+    drag.startY = e.clientY;
+    card.style.transition = "none";
+    card.setPointerCapture && card.setPointerCapture(e.pointerId);
+    card.addEventListener("pointermove", onMove);
+    card.addEventListener("pointerup", onUp);
+    card.addEventListener("pointercancel", onUp);
+  }
+  function onMove(e){
+    if(!drag.active) return;
+    drag.dx = e.clientX - drag.startX;
+    drag.dy = e.clientY - drag.startY;
+    var rot = drag.dx / 16;
+    drag.card.style.transform = "translate(" + drag.dx + "px," + (drag.dy * 0.4) + "px) rotate(" + rot + "deg)";
+    var no = drag.card.querySelector(".stamp.no");
+    var wise = drag.card.querySelector(".stamp.wise");
+    no.style.opacity = Math.min(Math.max(drag.dx / 80, 0), 1);
+    wise.style.opacity = Math.min(Math.max(-drag.dx / 80, 0), 1);
+  }
+  function onUp(){
+    if(!drag.active) return;
+    drag.active = false;
+    var card = drag.card;
+    card.removeEventListener("pointermove", onMove);
+    card.removeEventListener("pointerup", onUp);
+    card.removeEventListener("pointercancel", onUp);
+    if(Math.abs(drag.dx) > 90){
+      flyOut(card, drag.dx > 0 ? 1 : -1);
+    }else{
+      card.style.transition = reduceMotion ? "none" : "transform .25s ease";
+      card.style.transform = "translateY(0) scale(1)";
+      card.querySelector(".stamp.no").style.opacity = 0;
+      card.querySelector(".stamp.wise").style.opacity = 0;
+    }
+    drag.dx = 0; drag.dy = 0; drag.card = null;
+  }
+
+  function buttonSwipe(dir){
+    var card = topCard();
+    if(!card){
+      toast("カードがありません", "本日ののろけは出し尽くしました。");
+      return;
+    }
+    var no = card.querySelector(".stamp.no");
+    var wise = card.querySelector(".stamp.wise");
+    (dir > 0 ? no : wise).style.opacity = 1;
+    flyOut(card, dir);
+  }
+
+  document.getElementById("btnLike").addEventListener("click", function(){ buttonSwipe(1); });
+  document.getElementById("btnNope").addEventListener("click", function(){ buttonSwipe(-1); });
+  document.getElementById("resetDeck").addEventListener("click", renderDeck);
+
+  renderDeck();
+
+  /* ---------- AI checker ---------- */
+  var drop = document.getElementById("drop");
+  var fileInput = document.getElementById("fileInput");
+  var preview = document.getElementById("preview");
+  var scanning = document.getElementById("scanning");
+  var scanText = document.getElementById("scanText");
+  var scanBar = document.getElementById("scanBar");
+  var verdict = document.getElementById("verdict");
+
+  var scanSteps = [
+    "輪郭を解析中…",
+    "のろけ成分を抽出中…",
+    "「自分を良く見せたい気配」をスキャン中…",
+    "撮影者の愛情を測定中…",
+    "最終判定中…"
+  ];
+
+  var verdicts = [
+    {ok:true,  t:"審査通過💮 のろけ度 92点", b:"「自慢したい」という強い意志を構図から検出しました。立派なのろけです。登録……はできませんが(ジョークサイトなので)、その気持ちは本物です。"},
+    {ok:true,  t:"審査通過💮 のろけ度 88点", b:"被写体への愛を検出。ピントは少し甘いですが、愛情のピントは合っています。"},
+    {ok:false, t:"却下:自撮りの疑い(87%)", b:"腕の角度に「自分で撮った」気配を検出しました。本件は念のため、あなたの恋人にインタビューを実施します。恋人がいない場合、この警告はそっと闇に葬られます。"},
+    {ok:false, t:"却下:のろけ不足", b:"愛は感じますが、自慢が足りません。もっとこう、見せつけるように撮ってください。再提出を求めます。"},
+    {ok:true,  t:"審査通過💮 のろけ度 99点", b:"ほぼ満点です。残り1点は、運営の嫉妬により減点されました。"}
+  ];
+
+  function startScan(){
+    verdict.style.display = "none";
+    scanning.style.display = "block";
+    scanBar.style.width = "0%";
+    var i = 0;
+    function step(){
+      if(i < scanSteps.length){
+        scanText.textContent = scanSteps[i];
+        scanBar.style.width = Math.round(((i + 1) / scanSteps.length) * 100) + "%";
+        i++;
+        setTimeout(step, reduceMotion ? 100 : 650);
+      }else{
+        scanning.style.display = "none";
+        var v = verdicts[Math.floor(Math.random() * verdicts.length)];
+        verdict.className = "verdict " + (v.ok ? "ok" : "ng");
+        verdict.innerHTML = "<b>" + v.t + "</b>" + v.b;
+        verdict.style.display = "block";
+      }
+    }
+    step();
+  }
+
+  drop.addEventListener("click", function(){ fileInput.click(); });
+  drop.addEventListener("keydown", function(e){
+    if(e.key === "Enter" || e.key === " "){ e.preventDefault(); fileInput.click(); }
+  });
+  fileInput.addEventListener("change", function(){
+    var f = fileInput.files && fileInput.files[0];
+    if(!f) return;
+    var reader = new FileReader();
+    reader.onload = function(ev){
+      preview.src = ev.target.result;
+      preview.style.display = "block";
+      startScan();
+    };
+    reader.readAsDataURL(f);
+    fileInput.value = "";
+  });
+
+  /* ---------- download button ---------- */
+  var dlMsgs = [
+    ["ダウンロードできません", "App Storeの審査に7回落ちています。Appleにも、このアプリの意味が理解されませんでした。"],
+    ["順番待ちです", "現在、あなたの前に0人が並んでいます。それでもダウンロードは始まりません。"],
+    ["エラー: 愛が必要です", "ダウンロードには恋人が必要です。先にそちらをインストールしてください。"]
+  ];
+  var dlIdx = 0;
+  document.getElementById("dlBtn").addEventListener("click", function(){
+    var m = dlMsgs[dlIdx % dlMsgs.length];
+    dlIdx++;
+    toast(m[0], m[1]);
+  });
+
+  /* ---------- footer joke links ---------- */
+  var jokes = {
+    terms: ["利用規約 第1条", "本アプリで出会いは発生しません。以上です。第2条はありません。"],
+    privacy: ["プライバシーポリシー", "あなたの情報は守られます。ただし、のろけは全世界に公開されます。それがこのアプリです。"],
+    company: ["採用情報", "応募資格:恋人がいること。面接には恋人の写真(のろけコメント付き)をご持参ください。"]
+  };
+  document.querySelectorAll("[data-joke]").forEach(function(el){
+    el.addEventListener("click", function(){
+      var j = jokes[el.dataset.joke];
+      toast(j[0], j[1]);
+    });
+  });
+})();
+</script>
+</body>
+</html>
